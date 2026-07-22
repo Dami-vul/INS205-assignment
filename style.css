@@ -1,0 +1,518 @@
+/* ============================================
+   Design tokens
+   ============================================ */
+:root {
+  --board-bg: #1e2f24;
+  --board-bg-soft: #24392c;
+  --paper: #efe3c8;
+  --paper-shadow: #d9c9a3;
+  --ink: #2a2620;
+  --ink-soft: #6b6355;
+  --line: #cdbd97;
+
+  --accent-produce: #5c7a4e;
+  --accent-bakery: #d9a441;
+  --accent-dairy: #6e8fa3;
+  --accent-meat: #b5482f;
+  --accent-other: #8c8570;
+
+  --danger: #b5482f;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:
+    "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, var(--board-bg-soft), transparent 45%),
+    radial-gradient(circle at 85% 90%, var(--board-bg-soft), transparent 45%),
+    var(--board-bg);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* ============================================
+   The "paper" card, pinned to the board
+   ============================================ */
+.board {
+  width: 100%;
+  max-width: 460px;
+}
+
+.paper {
+  position: relative;
+  background: var(--paper);
+  border-radius: 4px 4px var(--radius) var(--radius);
+  padding: 34px 28px 28px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 24px 48px rgba(0, 0, 0, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* torn-paper top edge, drawn with a repeating gradient mask */
+.paper::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: var(--paper);
+  clip-path: polygon(
+    0% 100%,
+    0% 30%,
+    4% 60%,
+    8% 20%,
+    12% 70%,
+    16% 10%,
+    20% 55%,
+    24% 25%,
+    28% 80%,
+    32% 15%,
+    36% 60%,
+    40% 30%,
+    44% 70%,
+    48% 20%,
+    52% 65%,
+    56% 10%,
+    60% 55%,
+    64% 25%,
+    68% 75%,
+    72% 15%,
+    76% 60%,
+    80% 30%,
+    84% 70%,
+    88% 20%,
+    92% 55%,
+    96% 10%,
+    100% 40%,
+    100% 100%
+  );
+}
+
+/* pushpin */
+.paper::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e9836b, var(--danger) 70%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.board-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.1rem;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================
+   Add form
+   ============================================ */
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#item-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+#item-input::placeholder {
+  color: var(--ink-soft);
+}
+
+#item-input:focus-visible {
+  outline: 2px solid var(--accent-produce);
+  outline-offset: 1px;
+  border-style: solid;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: var(--accent-produce);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
+}
+
+.add-btn-plus {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.add-btn:hover {
+  background: #4d6941;
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+.add-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Search
+   ============================================ */
+.search-row {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px 10px 34px;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.search-input::placeholder {
+  color: var(--ink-soft);
+}
+
+.search-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent-produce);
+}
+
+/* ============================================
+   Stats bar
+   ============================================ */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stats-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--danger);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.clear-btn:hover {
+  background: rgba(181, 72, 47, 0.1);
+}
+
+.clear-btn:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 1px;
+}
+
+/* ============================================
+   Item list
+   ============================================ */
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid rgba(205, 189, 151, 0.6);
+  animation: item-in 0.18s ease;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* the stamp-style checkbox */
+.stamp-checkbox {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+
+.stamp-checkbox:focus-visible {
+  outline: 2px solid var(--accent-produce);
+  outline-offset: 2px;
+}
+
+.stamp-checkbox.checked {
+  border-color: var(--accent-produce);
+  animation: stamp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stamp-checkbox.checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 7px;
+  border-left: 2.5px solid var(--accent-produce);
+  border-bottom: 2.5px solid var(--accent-produce);
+  transform: translate(-50%, -60%) rotate(-45deg);
+}
+
+@keyframes stamp {
+  0% {
+    transform: scale(1.6) rotate(-14deg);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(0.92) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.item-name {
+  font-size: 0.98rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item.bought .item-name {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.category-tag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.category-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tag-color, var(--accent-other));
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition:
+    opacity 0.12s ease,
+    color 0.12s ease,
+    background 0.12s ease;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  color: var(--danger);
+  background: rgba(181, 72, 47, 0.1);
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+/* ============================================
+   Empty / no-results states
+   ============================================ */
+.empty-message {
+  text-align: center;
+  padding: 32px 12px 12px;
+  color: var(--ink-soft);
+}
+
+.empty-icon {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.empty-message p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 480px) {
+  body {
+    padding: 28px 12px;
+  }
+
+  .paper {
+    padding: 28px 18px 20px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .add-btn span:last-child {
+    display: none;
+  }
+
+  .add-btn {
+    padding: 12px 14px;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .stamp-checkbox.checked {
+    animation: none;
+  }
+
+  .add-btn,
+  .stamp-checkbox {
+    transition: none;
+  }
+}

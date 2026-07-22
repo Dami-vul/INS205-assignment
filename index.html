@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grocery Shopping List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="board">
+      <div class="paper">
+        <header class="board-header">
+          <span class="eyebrow">Fresh List Co. &middot; Est. Today</span>
+          <h1 class="title">Grocery List</h1>
+          <p class="subtitle">Tap an item once it's in the cart.</p>
+        </header>
+
+        <form id="add-form" class="add-form">
+          <input
+            type="text"
+            id="item-input"
+            placeholder="Add to the list&hellip;"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="add-btn">
+            <span class="add-btn-plus" aria-hidden="true">+</span>
+            <span>Add</span>
+          </button>
+        </form>
+
+        <div class="search-row">
+          <svg
+            class="search-icon"
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            aria-hidden="true"
+          >
+            <circle
+              cx="8.5"
+              cy="8.5"
+              r="6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <line
+              x1="13"
+              y1="13"
+              x2="18"
+              y2="18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search your list&hellip;"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="stats-bar">
+          <span id="stats-text" class="stats-text">0 of 0 in cart</span>
+          <button type="button" id="clear-completed" class="clear-btn">
+            Clear picked up
+          </button>
+        </div>
+
+        <ul id="item-list" class="item-list"></ul>
+
+        <div id="empty-message" class="empty-message hidden">
+          <span class="empty-icon" aria-hidden="true">&#127974;</span>
+          <p>Your list is empty.<br />Add something above to get started.</p>
+        </div>
+
+        <div id="no-results-message" class="empty-message hidden">
+          <p>No items match your search.</p>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
